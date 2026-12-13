@@ -256,7 +256,7 @@ class RoleManager(RM):
                 return res
             seen = {name}
             current = [user]
-            for _ in range(self.max_hierarchy_level - 1):
+            for _ in range(self.max_hierarchy_level):
                 next_roles = []
                 for role in current:
                     for r in list(role.roles):

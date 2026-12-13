@@ -491,6 +491,7 @@ class TestTemporaryRoles(TestCase):
             rm.add_link("r%d" % i, "r%d" % (i + 1))
 
         self.assertTrue(rm.has_link("r0", "r10"))
+        self.assertEqual(rm.get_linked_roles("r0"), ["r%d" % i for i in range(11)])
 
     def test_queries_do_not_store_roles(self):
         rm = default_role_manager.RoleManager(10)
