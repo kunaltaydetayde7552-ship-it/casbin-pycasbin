@@ -226,7 +226,7 @@ class RoleManager(RM):
         return self._query([name1, name2], lambda user, role: self._has_link(name2, [user], self.max_hierarchy_level))
 
     def _has_link(self, name, roles, level):
-        if level <= 0 or len(roles) == 0:
+        if level < 0 or len(roles) == 0:
             return False
 
         next_roles = set()

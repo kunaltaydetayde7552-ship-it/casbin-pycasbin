@@ -485,6 +485,13 @@ class TestDomainManager(TestRoleManager):
 
 
 class TestTemporaryRoles(TestCase):
+    def test_maximum_hierarchy_level_is_inclusive(self):
+        rm = default_role_manager.RoleManager(10)
+        for i in range(10):
+            rm.add_link("r%d" % i, "r%d" % (i + 1))
+
+        self.assertTrue(rm.has_link("r0", "r10"))
+
     def test_queries_do_not_store_roles(self):
         rm = default_role_manager.RoleManager(10)
         rm.add_link("u1", "g1")
